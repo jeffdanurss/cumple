@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>¡Feliz Cumpleaños Luis Alfredo! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #f5c842;
+      --coral: #ff6b6b;
+      --teal: #2ec4b6;
+      --pink: #ff85a1;
+      --purple: #a855f7;
+      --bg: #0d0d1a;
+      --card: rgba(255,255,255,0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(245,200,66,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(168,85,247,0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 10% 70%, rgba(46,196,182,0.12) 0%, transparent 50%);
+    }
+
+    .balloons {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 60px; height: 75px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: floatUp linear infinite;
+      opacity: 0.75;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -18px; left: 50%;
+      transform: translateX(-50%);
+      width: 1px; height: 18px;
+      background: rgba(255,255,255,0.4);
+    }
+    @keyframes floatUp {
+      0%   { transform: translateX(0) translateY(0); opacity: 0.7; }
+      50%  { transform: translateX(20px) translateY(-50vh); }
+      100% { transform: translateX(-10px) translateY(-110vh); opacity: 0; }
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 50%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeDown 0.9s 0.1s ease both;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.5rem;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      animation: fadeDown 1s 0.2s ease both;
+    }
+
+    .hero-emoji {
+      font-size: 3rem;
+      margin: 1.5rem 0;
+      animation: bounce 1.5s 0.5s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    /* ── MESSAGE ── */
+    .message-card {
+      background: var(--card);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: 1.5rem;
+      padding: 2.5rem 3rem;
+      line-height: 1.9;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.85);
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+    .message-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: var(--gold);
+      opacity: 0.15;
+      position: absolute;
+      top: -1rem; left: 1.5rem;
+      line-height: 1;
+    }
+    .message-card p { margin-bottom: 1rem; }
+    .message-card .firma {
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: var(--pink);
+      font-size: 1rem;
+    }
+
+    /* ── PHOTOS ── */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .photo-slot {
+      aspect-ratio: 4/5;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: rgba(255,255,255,0.04);
+      border: 2px dashed rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .photo-slot:hover { border-color: var(--gold); transform: scale(1.02); }
+    .photo-slot img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 1.1rem;
+    }
+    .photo-slot .placeholder-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .photo-slot .placeholder-text {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .photo-slot input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── WISHES ── */
+    .wishes-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .wish-card {
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+      backdrop-filter: blur(6px);
+    }
+    .wish-card:hover { transform: translateY(-4px); border-color: var(--teal); }
+    .wish-card .wish-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .wish-card p { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: rgba(255,255,255,0.2);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+    footer span { color: var(--coral); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      border-radius: 2px;
+      margin: 0 auto 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- BALLOONS -->
+<div class="balloons" id="balloons"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-tag">🎂 Hoy es un día especial</p>
+  <h1 class="hero-name">Luis Alfredo<br/>Llerena Pilicita</h1>
+  <p class="hero-sub">¡Feliz Cumpleaños!</p>
+  <div class="hero-emoji">🎉</div>
+  <p class="scroll-hint">↓ sigue leyendo ↓</p>
+</div>
+
+<!-- MESSAGE -->
+<section>
+  <h2 class="section-title">Un mensaje desde el corazón</h2>
+  <div class="divider"></div>
+  <div class="message-card">
+    <p>
+      Mijito lindo, hoy el mundo celebra uno de sus mejores días: el día en que tú llegaste a él. Y aunque miles de kilómetros nos separen, nada, absolutamente nada, puede alejar que te quiro muchisimo mi guaguito.
+    </p>
+    <p>
+      Crecimos juntos, nos reímos juntos, y aunque hoy no puedo darte ese abrazo que tanto quisiera darte, quiero que sepas que te llevo conmigo en cada paso que doy. Tu ausencia me recuerda cuánto te quiero, y tu recuerdo me hace sonreír incluso en los días más difíciles.
+    </p>
+    <p>
+      Espero que allá en Nuar este día te llegue lleno de luz, de buena gente, y de todo lo que mereces. Mereces lo mejor, hermano, porque eres de las personas más especiales que conozco.
+    </p>
+    <p>
+      y que pronto podamos volver a estar juntos para celebrar como se merece. Te extraño con el alma, pero estoy increíblemente orgulloso de ti.
+    </p>
+    <p class="firma">Con todo mi amor, yo mismo  ❤️</p>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section>
+  <h2 class="section-title">Nuestros momentos 📸</h2>
+  <div class="divider"></div>
+  <p style="text-align:center; color:rgba(255,255,255,0.4); font-size:0.85rem; margin-bottom:1.5rem;">Haz clic en cada espacio para subir una foto</p>
+  <div class="photos-grid" id="photosGrid">
+  </div>
+</section>
+
+<!-- WISHES -->
+<section>
+  <h2 class="section-title">Mis deseos para ti 🌟</h2>
+  <div class="divider"></div>
+  <div class="wishes-list">
+    <div class="wish-card">
+      <div class="wish-icon">🌎</div>
+      <p>Que cada lugar que explores te llene de historias increíbles que algún día me cuentes.</p>
+    </div>
+    <div class="wish-card">
+      <div class="wish-icon">💪</div>
+      <p>Que tengas salud, fuerza y energía para cumplir todos tus sueños lejos de casa.</p>
+    </div>
+    <div class="wish-card">
+      <div class="wish-icon">🏠</div>
+      <p>Que pronto podamos reencontrarnos y que ese abrazo pendiente valga por todos los días que te he extrañado.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Hecho con <span>❤️</span> para Luis Alfredo · ¡Que cumplas muchos más!
+</footer>
+
+<script>
+  /* ── BALLOONS ── */
+  const colors = ['#f5c842','#ff6b6b','#ff85a1','#2ec4b6','#a855f7','#60a5fa'];
+  const balloonContainer = document.getElementById('balloons');
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = Math.random() * 100 + '%';
+    b.style.background = colors[Math.floor(Math.random() * colors.length)];
+    b.style.width = (50 + Math.random() * 30) + 'px';
+    b.style.height = (65 + Math.random() * 30) + 'px';
+    b.style.animationDuration = (8 + Math.random() * 8) + 's';
+    b.style.animationDelay = (Math.random() * 6) + 's';
+    balloonContainer.appendChild(b);
+  }
+
+  /* ── CONFETTI ── */
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, pieces = [];
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 80; i++) {
+    pieces.push({
+      x: Math.random() * 1000,
+      y: Math.random() * -500,
+      w: 6 + Math.random() * 8,
+      h: 10 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speed: 1 + Math.random() * 2,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.1,
+      drift: (Math.random() - 0.5) * 0.5
+    });
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, W, H);
+    pieces.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = 0.7;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+      p.y += p.speed;
+      p.x += p.drift;
+      p.angle += p.spin;
+      if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+    });
+    requestAnimationFrame(drawConfetti);
+  }
+  drawConfetti();
+
+  /* ── PHOTOS ESTÁTICAS ── */
+  const grid = document.getElementById('photosGrid');
+  const fotos = [
+    { src: 'fotos/foto1.jpg', label: 'Recuerdo favorito ✨' },
+    { src: 'fotos/foto2.jpg', label: 'Juntos siempre 🤝'   },
+    { src: 'fotos/foto3.jpg', label: 'Para siempre familia ❤️' },
+  ];
+  fotos.forEach(f => {
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot';
+    slot.style.border = 'none';
+    slot.innerHTML = `<img src="${f.src}" alt="${f.label}" onerror="this.parentElement.innerHTML='<div class=\'placeholder-icon\'>📷</div><div class=\'placeholder-text\'>${f.label}<br><small style=\'color:#f5c842\'>archivo no encontrado</small></div>'"/>`;
+    grid.appendChild(slot);
+  });
+</script>
+</body>
+</html>
