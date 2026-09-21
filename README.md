@@ -35,3 +35,15 @@ Este será un proyecto que enlace tanto un lml con el uso de tecnologias fronten
 3. [ ] Vistar [Repostiorio](https://github.com/jeffdanurss/cumple)
 4. [ ] Revisar [etiqueta][etiqueta]
 5. [ ] Revisar <https://www.youtube.com/>
+---
+## Prueba Python
+
+```Python
+print(Hola Mundo)
+```
+
+```SQL
+SELECT nombre, edad
+FROM usuarios
+WHERE activo = 1;
+
