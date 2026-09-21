@@ -30,7 +30,7 @@ Este será un proyecto que enlace tanto un lml con el uso de tecnologias fronten
 ---
 [etiqueta]: https://www.youtube.com/
 ## Tabla por hacer
-1. [ ] Modificar el repositorio.
+1. [X] Modificar el repositorio.
 2. [ ] Crear una nueva rama.
 3. [ ] Vistar [Repostiorio](https://github.com/jeffdanurss/cumple)
 4. [ ] Revisar [etiqueta][etiqueta]
